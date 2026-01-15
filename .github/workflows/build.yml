@@ -16,10 +16,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4 # Mise à jour v3 -> v4
     
     - name: Setup Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5 # Mise à jour v4 -> v5
       with:
         python-version: '3.11'
     
@@ -39,7 +39,7 @@ jobs:
         pyinstaller --onefile --windowed --name="Bob" bob.py
     
     - name: Upload Windows artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4 # Correction v3 -> v4
       with:
         name: bob-windows
         path: dist/Bob.exe
@@ -51,10 +51,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4 # Mise à jour v3 -> v4
     
     - name: Setup Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5 # Mise à jour v4 -> v5
       with:
         python-version: '3.11'
     
@@ -73,7 +73,7 @@ jobs:
         pyinstaller --onefile --windowed --name="bob" bob.py
     
     - name: Upload Linux artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4 # Correction v3 -> v4
       with:
         name: bob-linux
         path: dist/bob
@@ -87,19 +87,19 @@ jobs:
     
     steps:
     - name: Download Windows artifact
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4 # Mise à jour v3 -> v4 (obligatoire avec upload v4)
       with:
         name: bob-windows
         path: ./artifacts/windows
     
     - name: Download Linux artifact
-      uses: actions/download-artifact@v3
+      uses: actions/download-artifact@v4 # Mise à jour v3 -> v4
       with:
         name: bob-linux
         path: ./artifacts/linux
     
     - name: Create Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2 # Mise à jour v1 -> v2
       with:
         files: |
           ./artifacts/windows/Bob.exe
