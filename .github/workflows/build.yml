@@ -8,6 +8,9 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+  
+  permissions:
+    contents: write
 
 jobs:
   build-windows:
@@ -39,7 +42,7 @@ jobs:
         pyinstaller --onefile --windowed --name="Bob" bob.py
     
     - name: Upload Windows artifact
-      uses: actions/upload-artifact@v4 # Correction v3 -> v4
+      uses: actions/upload-artifact@v4
       with:
         name: bob-windows
         path: dist/Bob.exe
@@ -73,7 +76,7 @@ jobs:
         pyinstaller --onefile --windowed --name="bob" bob.py
     
     - name: Upload Linux artifact
-      uses: actions/upload-artifact@v4 # Correction v3 -> v4
+      uses: actions/upload-artifact@v4
       with:
         name: bob-linux
         path: dist/bob
